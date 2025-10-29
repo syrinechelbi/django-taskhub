@@ -1,0 +1,6 @@
+# Environnements virtuels
+.venv/
+venv/
+
+# Fichiers d'environnement
+.env

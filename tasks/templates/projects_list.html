@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Mes Projets</h2>
+<ul>
+  {% for project in projects %}
+  <li>
+    <a href="{% url 'project-detail' project.id %}">
+      {{ project.name }}
+    </a> - créé le {{ project.created_at|date:"d/m/Y" }}
+  </li>
+  {% empty %}
+  <li>Aucun projet pour le moment.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

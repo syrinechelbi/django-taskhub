@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Tâche : {{ task.title }}</h2>
+<p><strong>Projet :</strong> {{ task.project.name }}</p>
+<p><strong>Description :</strong> {{ task.description }}</p>
+<p><strong>Assignée à :</strong> {{ task.assignee }}</p>
+<p><strong>Statut :</strong> {{ task.get_status_display }}</p>
+<p><strong>Priorité :</strong> {{ task.priority }}</p>
+<p><strong>Date limite :</strong> {{ task.due_date|date:"d/m/Y" }}</p>
+
+<h3>Commentaires</h3>
+<ul>
+  {% for comment in task.comments.all %}
+  <li><strong>{{ comment.author }}</strong> : {{ comment.body }} ({{ comment.created_at|date:"d/m/Y H:i" }})</li>
+  {% empty %}
+  <li>Aucun commentaire pour cette tâche.</li>
+  {% endfor %}
+</ul>
+
+<a href="{% url 'project-detail' task.project.id %}">← Retour au projet</a>
+{% endblock %}
